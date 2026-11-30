@@ -10,9 +10,6 @@ import jakarta.persistence.Table;
 
 import java.util.UUID;
 
-/**
- * Служебная заметка фармацевта-диспетчера или администратора к заказу доставки лекарств.
- */
 @Entity
 @Table(name = "order_note")
 public class OrderNote extends AuditedVersionedEntity {

@@ -10,7 +10,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 
-/** Формирует аналитическую сводку по заказам доставки лекарств. */
 @Service
 public class AnalyticsService {
     private final MedicineOrderRepository orders;

@@ -10,7 +10,6 @@ import java.util.Collection;
 import java.util.Set;
 import java.util.UUID;
 
-/** Security-представление авторизованного пользователя. */
 public record UserPrincipal(
         UUID id,
         String email,
@@ -20,7 +19,6 @@ public record UserPrincipal(
         boolean passwordChangeRequired,
         Set<Role> roles) implements UserDetails {
 
-    /** Создаёт principal из доменной сущности. */
     public static UserPrincipal from(UserAccount user) {
         return new UserPrincipal(user.getId(), user.getEmail(), user.getDisplayName(),
                 user.getPasswordHash(), user.isEnabled(), user.isPasswordChangeRequired(), Set.copyOf(user.getRoles()));

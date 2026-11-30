@@ -1,9 +1,5 @@
 'use strict';
 
-/**
- * Access JWT хранится только в оперативной памяти вкладки.
- * Refresh-токен передаётся браузером через защищённый HttpOnly cookie.
- */
 const state = {
     accessToken: null,
     user: null,

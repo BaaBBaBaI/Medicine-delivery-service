@@ -6,7 +6,6 @@ import ru.mirea.medicinedelivery.dto.OrderDtos.OrderResponse;
 
 import java.util.Set;
 
-/** Преобразует сущность заказа в публичный DTO внутри активной транзакции. */
 @Component
 public class MedicineOrderMapper {
     public OrderResponse toResponse(MedicineOrder order) {

@@ -7,12 +7,6 @@ import jakarta.persistence.Table;
 
 import java.util.UUID;
 
-/**
- * Справочная сущность клиента аптечной сети (соответствует сущности User / таблица users из КР №1 и КР №2).
- *
- * <p>Поддерживает включение и отключение без физического удаления, чтобы история заказов
- * всегда сохраняла целостность внешних ключей.</p>
- */
 @Entity
 @Table(name = "customer")
 public class Customer extends AuditedVersionedEntity {

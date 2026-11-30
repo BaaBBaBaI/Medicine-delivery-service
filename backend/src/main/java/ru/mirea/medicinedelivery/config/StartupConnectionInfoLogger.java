@@ -8,9 +8,6 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
-/**
- * Выводит безопасную памятку с локальными адресами сервиса после полной готовности Spring Boot.
- */
 @Component
 @Profile("!prod")
 public final class StartupConnectionInfoLogger {

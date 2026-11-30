@@ -25,7 +25,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/** Сервис административного управления учётными записями пользователей. */
 @Service
 public class UserAdminService {
     private final UserAccountRepository users;

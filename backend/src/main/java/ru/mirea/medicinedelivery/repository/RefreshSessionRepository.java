@@ -9,7 +9,6 @@ import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Репозиторий серверных refresh-сессий. */
 public interface RefreshSessionRepository extends JpaRepository<RefreshSession, UUID> {
     Optional<RefreshSession> findByTokenHash(String tokenHash);
 

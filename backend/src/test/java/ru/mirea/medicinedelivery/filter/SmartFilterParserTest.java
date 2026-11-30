@@ -10,9 +10,6 @@ import java.math.BigDecimal;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/**
- * 3. Тест безопасного разбора поисковой строки и фильтрации заказов доставки лекарств.
- */
 class SmartFilterParserTest {
     private final SmartFilterParser parser = new SmartFilterParser();
 

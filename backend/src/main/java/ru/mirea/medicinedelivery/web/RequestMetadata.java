@@ -5,7 +5,6 @@ import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.RequestScope;
 
-/** Собирает метаинформацию текущего HTTP-запроса для аудита. */
 @Component
 @RequestScope
 public class RequestMetadata {

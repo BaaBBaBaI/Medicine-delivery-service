@@ -15,7 +15,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
-/** Сервис справочника клиентов аптечной сети. */
 @Service
 public class CustomerService {
     private final CustomerRepository customers;

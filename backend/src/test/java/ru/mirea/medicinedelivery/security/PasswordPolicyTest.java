@@ -6,9 +6,6 @@ import ru.mirea.medicinedelivery.error.BadRequestException;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/**
- * 4. Тест серверной политики безопасности паролей.
- */
 class PasswordPolicyTest {
     private final PasswordPolicy policy = new PasswordPolicy();
 

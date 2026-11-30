@@ -26,7 +26,6 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
-/** Центральная конфигурация Spring Security, JWT-аутентификации, ролей и заголовков безопасности. */
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {

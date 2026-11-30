@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Репозиторий заказов доставки лекарств, фильтрации по спецификациям и аналитических сводок. */
 public interface MedicineOrderRepository extends JpaRepository<MedicineOrder, UUID>, JpaSpecificationExecutor<MedicineOrder> {
     boolean existsByOrderNumberIgnoreCase(String orderNumber);
     boolean existsByOrderNumberIgnoreCaseAndIdNot(String orderNumber, UUID id);

@@ -10,7 +10,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Защищает учётные записи от перебора паролей (brute-force protection). */
 @Service
 public class LoginAttemptService {
     private static final int MAX_FAILURES = 5;

@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** Управляет служебными заметками фармацевтов-диспетчеров к заказам доставки лекарств. */
 @Service
 public class OrderNoteService {
     private final OrderNoteRepository notes;

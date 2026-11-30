@@ -7,7 +7,6 @@ import ru.mirea.medicinedelivery.domain.UserAccount;
 import ru.mirea.medicinedelivery.error.AuthenticationFailedException;
 import ru.mirea.medicinedelivery.repository.UserAccountRepository;
 
-/** Извлекает актуальную сущность текущего авторизованного пользователя. */
 @Component
 public class CurrentUserService {
     private final UserAccountRepository users;

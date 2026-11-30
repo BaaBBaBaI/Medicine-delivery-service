@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Size;
 import java.time.Instant;
 import java.util.UUID;
 
-/** DTO-контракты заметок диспетчеров-фармацевтов к заказу. */
 public final class NoteDtos {
     private NoteDtos() {
     }

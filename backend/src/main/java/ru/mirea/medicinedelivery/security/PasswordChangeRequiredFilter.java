@@ -17,7 +17,6 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.Set;
 
-/** Запрещает доступ к рабочим операциям до обязательной смены временного пароля. */
 @Component
 public class PasswordChangeRequiredFilter extends OncePerRequestFilter {
     private static final Set<String> ALLOWED = Set.of(

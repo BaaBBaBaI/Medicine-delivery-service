@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Создаёт параметризованную JPA Specification из разобранного фильтра заказов. */
 public final class MedicineOrderSpecifications {
     private MedicineOrderSpecifications() {
     }

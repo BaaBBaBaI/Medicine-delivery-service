@@ -8,9 +8,6 @@ import java.math.BigDecimal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * 2. Тест бизнес-правил расчёта вычисляемого показателя приоритета доставки (DeliveryPriority).
- */
 class PriorityCalculatorTest {
     private final PriorityCalculator calculator = new PriorityCalculator();
 

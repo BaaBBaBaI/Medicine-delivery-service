@@ -8,7 +8,6 @@ import jakarta.validation.constraints.Size;
 import java.time.Instant;
 import java.util.UUID;
 
-/** DTO-контракты справочника клиентов аптечной сети. */
 public final class CustomerDtos {
     private CustomerDtos() {
     }

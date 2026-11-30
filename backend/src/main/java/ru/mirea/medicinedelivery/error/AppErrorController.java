@@ -17,11 +17,6 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Обрабатывает системные HTTP-ошибки.
- *
- * <p>Браузер получает HTML-страницу ошибки, а REST-клиенты — JSON в формате {@link ApiError}.</p>
- */
 @RestController
 public class AppErrorController implements ErrorController {
 

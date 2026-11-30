@@ -2,12 +2,10 @@ package ru.mirea.medicinedelivery.dto;
 
 import java.util.List;
 
-/** DTO предварительной проверки и применения CSV-импорта заказов. */
 public final class ImportDtos {
     private ImportDtos() {
     }
 
-    /** Режим импорта: только новые записи либо обновление существующих по внешнему идентификатору (orderNumber). */
     public enum ImportMode { CREATE_ONLY, UPSERT_BY_EXTERNAL_ID }
 
     public record RowIssue(long row, String field, String message) {

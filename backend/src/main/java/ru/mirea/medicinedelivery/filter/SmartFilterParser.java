@@ -12,12 +12,6 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Разбирает пользовательскую поисковую строку в типобезопасный фильтр {@link OrderFilter}.
- *
- * <p>Никакая часть пользовательской строки не конкатенируется в SQL/JPQL: все условия
- * передаются в JPA Criteria API исключительно через типизированные параметры.</p>
- */
 @Component
 public class SmartFilterParser {
     private static final Pattern TOKEN = Pattern.compile("\"([^\"]*)\"|(\\S+)");
@@ -25,7 +19,6 @@ public class SmartFilterParser {
             "^(?:сумма|чек|стоимость|amount|total|price)(<=|>=|=|<|>)([0-9]+(?:[.,][0-9]{1,2})?)$",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
-    /** Разбирает строку поиска; по умолчанию возвращает только активные (неархивные) заказы. */
     public OrderFilter parse(String source) {
         List<String> free = new ArrayList<>();
         String customer = null;

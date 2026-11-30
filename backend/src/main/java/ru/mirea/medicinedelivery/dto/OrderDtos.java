@@ -16,12 +16,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-/** DTO-контракты основной сущности (заказов доставки лекарств) и массовых операций. */
 public final class OrderDtos {
     private OrderDtos() {
     }
 
-    /** Входная модель создания и изменения заказа доставки лекарств. */
     public record OrderRequest(
             @Size(max = 100) String orderNumber,
             UUID customerId,
@@ -38,7 +36,6 @@ public final class OrderDtos {
             Long version) {
     }
 
-    /** Выходная карточка заказа доставки лекарств. */
     public record OrderResponse(
             UUID id,
             String orderNumber,
@@ -64,10 +61,8 @@ public final class OrderDtos {
             long version) {
     }
 
-    /** Поддерживаемые виды массовых операций над заказами. */
     public enum BulkAction { ARCHIVE, RESTORE, SET_STATUS, ADD_TAG, REMOVE_TAG }
 
-    /** Запрос массовой операции по набору UUID. */
     public record BulkRequest(
             @NotNull @Size(min = 1, max = 500) Set<UUID> ids,
             @NotNull BulkAction action,
@@ -75,11 +70,9 @@ public final class OrderDtos {
             @Size(max = 50) String tag) {
     }
 
-    /** Итог массовой операции с раздельным учётом успешных изменений и ошибок. */
     public record BulkResult(int requested, int succeeded, List<BulkFailure> failures) {
     }
 
-    /** Ошибка обработки конкретного UUID при массовой операции. */
     public record BulkFailure(UUID id, String message) {
     }
 }

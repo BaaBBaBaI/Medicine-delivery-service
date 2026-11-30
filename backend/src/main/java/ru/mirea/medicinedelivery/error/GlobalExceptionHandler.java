@@ -31,12 +31,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Единая обработка ошибок REST API.
- *
- * <p>Гарантирует возврат HTTP 400 для неверных данных, 401 для отсутствия авторизации,
- * 403 для недостатка прав, 404 для отсутствующей записи и 409 для конфликта версий.</p>
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);

@@ -18,13 +18,6 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Основная доменная сущность: заказ доставки лекарств (из КР №1 и КР №2).
- *
- * <p>Включает номер заказа, связь со справочником клиентов аптечной сети, состав заказа,
- * адрес и телефон доставки, сумму, статус, способ оплаты, признак и номер рецепта,
- * вычисляемый приоритет доставки, теги, контроль версий и поддержку архивирования.</p>
- */
 @Entity
 @Table(name = "medicine_order")
 public class MedicineOrder extends AuditedVersionedEntity {

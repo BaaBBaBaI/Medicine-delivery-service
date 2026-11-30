@@ -16,11 +16,6 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Учётная запись сотрудника информационной системы доставки лекарств.
- *
- * <p>Хеш пароля хранится только в BCrypt и никогда не включается в DTO.</p>
- */
 @Entity
 @Table(name = "app_user")
 public class UserAccount extends AuditedVersionedEntity {
@@ -58,7 +53,6 @@ public class UserAccount extends AuditedVersionedEntity {
     protected UserAccount() {
     }
 
-    /** Создаёт новую учётную запись с заранее рассчитанным BCrypt-хешем. */
     public UserAccount(UUID id, String email, String displayName, String passwordHash, Set<Role> roles) {
         this.id = id;
         this.email = email;

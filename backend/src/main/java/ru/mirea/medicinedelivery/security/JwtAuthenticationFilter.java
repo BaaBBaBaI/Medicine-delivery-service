@@ -15,12 +15,6 @@ import ru.mirea.medicinedelivery.repository.UserAccountRepository;
 import java.io.IOException;
 import java.util.UUID;
 
-/**
- * Создаёт SecurityContext из access JWT.
- *
- * <p>Прикладной REST API использует заголовок Authorization Bearer. Для Swagger UI
- * дополнительно поддерживается HttpOnly cookie администратора.</p>
- */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private static final String SWAGGER_COOKIE = "meddelivery_swagger";

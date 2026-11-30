@@ -3,7 +3,6 @@ package ru.mirea.medicinedelivery.dto;
 import java.math.BigDecimal;
 import java.util.List;
 
-/** DTO аналитической панели сервиса доставки медикаментов. */
 public final class AnalyticsDtos {
     private AnalyticsDtos() {
     }

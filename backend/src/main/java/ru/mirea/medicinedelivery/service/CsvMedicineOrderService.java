@@ -47,9 +47,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Сервис защищённого импорта и экспорта заказов доставки лекарств в формате CSV.
- */
 @Service
 public class CsvMedicineOrderService {
     private static final String[] HEADERS = {
@@ -83,14 +80,12 @@ public class CsvMedicineOrderService {
         this.audit = audit;
     }
 
-    /** Выполняет предварительную проверку CSV-файла без изменения базы данных. */
     @Transactional(readOnly = true)
     public ImportPreview preview(MultipartFile file, ImportMode mode) {
         ParsedFile parsed = parse(file, mode == null ? ImportMode.CREATE_ONLY : mode);
         return new ImportPreview(parsed.totalRows(), parsed.rows().size(), parsed.issues().size(), parsed.issues());
     }
 
-    /** Применяет проверенный CSV-файл в выбранном режиме импорта. */
     @Transactional
     public ImportResult apply(MultipartFile file, ImportMode mode) {
         ImportMode effectiveMode = mode == null ? ImportMode.CREATE_ONLY : mode;
@@ -122,7 +117,6 @@ public class CsvMedicineOrderService {
         return new ImportResult(parsed.totalRows(), created, updated, skipped, List.copyOf(runtimeIssues));
     }
 
-    /** Экспортирует заказы с учётом текущего поискового фильтра в CSV (UTF-8 с BOM). */
     @Transactional(readOnly = true)
     public void export(String query, OutputStream output) throws IOException {
         output.write("\ufeff".getBytes(StandardCharsets.UTF_8));

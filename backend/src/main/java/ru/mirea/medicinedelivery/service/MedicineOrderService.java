@@ -37,7 +37,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Основной прикладной сервис управления заказами доставки лекарств. */
 @Service
 public class MedicineOrderService {
     private static final DateTimeFormatter ORDER_DATE_FMT = DateTimeFormatter.ofPattern("yyyyMMdd");
@@ -65,20 +64,17 @@ public class MedicineOrderService {
         this.properties = properties;
     }
 
-    /** Выполняет безопасный умный поиск и фильтрацию с серверной пагинацией. */
     @Transactional(readOnly = true)
     public Page<OrderResponse> search(String query, Pageable pageable) {
         OrderFilter filter = parser.parse(query);
         return orders.findAll(MedicineOrderSpecifications.from(filter), pageable).map(mapper::toResponse);
     }
 
-    /** Возвращает карточку заказа по UUID. */
     @Transactional(readOnly = true)
     public OrderResponse get(UUID id) {
         return mapper.toResponse(require(id));
     }
 
-    /** Создаёт новый заказ доставки лекарств и вычисляет приоритет доставки. */
     @Transactional
     public OrderResponse create(OrderRequest request) {
         UserAccount actor = currentUser.requireEntity();
@@ -99,7 +95,6 @@ public class MedicineOrderService {
         return mapper.toResponse(order);
     }
 
-    /** Изменяет заказ только при совпадении optimistic version. */
     @Transactional
     public OrderResponse update(UUID id, OrderRequest request) {
         MedicineOrder order = require(id);
@@ -113,7 +108,6 @@ public class MedicineOrderService {
         return mapper.toResponse(order);
     }
 
-    /** Архивирует заказ вместо физического удаления. */
     @Transactional
     public OrderResponse archive(UUID id) {
         MedicineOrder order = require(id);
@@ -123,7 +117,6 @@ public class MedicineOrderService {
         return mapper.toResponse(order);
     }
 
-    /** Восстанавливает заказ из архива. */
     @Transactional
     public OrderResponse restore(UUID id) {
         MedicineOrder order = require(id);
@@ -136,7 +129,6 @@ public class MedicineOrderService {
         return mapper.toResponse(order);
     }
 
-    /** Окончательно удаляет заказ только администратором при включённом флаге и заголовке подтверждения. */
     @Transactional
     public void permanentDelete(UUID id, String confirmation) {
         if (!properties.permanentDeleteEnabled()) {
@@ -152,7 +144,6 @@ public class MedicineOrderService {
                 "Безвозвратно удалён заказ " + number, Map.of());
     }
 
-    /** Выполняет массовую операцию над набором UUID и возвращает отчёт по успехам и ошибкам. */
     @Transactional
     public BulkResult bulk(BulkRequest request) {
         validateBulkRequest(request);
@@ -178,7 +169,6 @@ public class MedicineOrderService {
         return new BulkResult(request.ids().size(), succeeded, failures);
     }
 
-    /** Используется CSV-сервисом при импорте без дублирования бизнес-правил. */
     MedicineOrder upsertFromImport(MedicineOrder existing, OrderRequest request, UserAccount actor) {
         String orderNumber = normalizeRequired(request.orderNumber()).toUpperCase(Locale.ROOT);
         if (existing == null) {

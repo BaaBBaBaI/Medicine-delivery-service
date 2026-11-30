@@ -10,7 +10,6 @@ import java.time.Instant;
 import java.util.Set;
 import java.util.UUID;
 
-/** DTO-контракты административного управления учётными записями пользователей. */
 public final class UserDtos {
     private UserDtos() {
     }

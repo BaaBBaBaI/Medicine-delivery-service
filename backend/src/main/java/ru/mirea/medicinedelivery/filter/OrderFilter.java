@@ -6,7 +6,6 @@ import ru.mirea.medicinedelivery.domain.OrderStatus;
 import java.math.BigDecimal;
 import java.util.List;
 
-/** Типобезопасный результат разбора поисковой строки и фильтров заказов. */
 public record OrderFilter(
         String freeText,
         String customer,

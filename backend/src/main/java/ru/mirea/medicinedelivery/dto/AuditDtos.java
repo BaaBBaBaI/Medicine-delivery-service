@@ -3,7 +3,6 @@ package ru.mirea.medicinedelivery.dto;
 import java.time.Instant;
 import java.util.UUID;
 
-/** DTO журнала аудита. */
 public final class AuditDtos {
     private AuditDtos() {
     }

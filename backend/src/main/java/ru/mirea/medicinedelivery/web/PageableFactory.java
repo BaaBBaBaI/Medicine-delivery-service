@@ -8,10 +8,6 @@ import ru.mirea.medicinedelivery.error.BadRequestException;
 
 import java.util.Map;
 
-/**
- * Создаёт {@link Pageable} с проверкой максимального размера страницы (1..100)
- * и белым списком полей сортировки.
- */
 @Component
 public class PageableFactory {
     private static final Map<String, String> ORDER_FIELDS = Map.ofEntries(

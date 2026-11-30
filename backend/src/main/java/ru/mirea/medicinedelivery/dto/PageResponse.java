@@ -4,7 +4,6 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 
-/** Унифицированная страница данных для web, JavaFX и Android-клиентов. */
 public record PageResponse<T>(
         List<T> content,
         int page,
@@ -14,7 +13,6 @@ public record PageResponse<T>(
         boolean first,
         boolean last) {
 
-    /** Преобразует Spring Data Page в стабильный DTO-контракт. */
     public static <T> PageResponse<T> from(Page<T> page) {
         return new PageResponse<>(page.getContent(), page.getNumber(), page.getSize(),
                 page.getTotalElements(), page.getTotalPages(), page.isFirst(), page.isLast());

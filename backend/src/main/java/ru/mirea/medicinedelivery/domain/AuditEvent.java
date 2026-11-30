@@ -8,9 +8,6 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
 
-/**
- * Неизменяемая запись журнала аудита действий пользователей.
- */
 @Entity
 @Table(name = "audit_event")
 public class AuditEvent {

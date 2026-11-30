@@ -5,14 +5,9 @@ import ru.mirea.medicinedelivery.error.BadRequestException;
 
 import java.util.Locale;
 
-/** Серверная политика безопасности паролей. */
 @Component
 public class PasswordPolicy {
 
-    /**
-     * Проверяет длину (12..128), наличие букв в обоих регистрах, цифр, спецсимволов
-     * и отсутствие совпадения с именем учётной записи.
-     */
     public void validate(String password, String email) {
         if (password == null || password.length() < 12 || password.length() > 128) {
             throw new BadRequestException("Пароль должен содержать от 12 до 128 символов");

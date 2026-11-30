@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Репозиторий справочника клиентов аптечной сети. */
 public interface CustomerRepository extends JpaRepository<Customer, UUID> {
     Optional<Customer> findByCodeIgnoreCase(String code);
     boolean existsByCodeIgnoreCase(String code);

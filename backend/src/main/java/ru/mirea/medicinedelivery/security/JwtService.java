@@ -16,7 +16,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
-/** Выпускает и проверяет короткоживущие access JWT. */
 @Service
 public class JwtService {
     private final AppProperties properties;
@@ -36,7 +35,6 @@ public class JwtService {
         this.key = Keys.hmacShaKeyFor(decoded);
     }
 
-    /** Выпускает подписанный access JWT и возвращает его срок истечения. */
     public IssuedAccessToken issue(UserAccount user) {
         Instant now = Instant.now();
         Instant expiresAt = now.plus(properties.jwt().accessMinutes(), ChronoUnit.MINUTES);
@@ -56,7 +54,6 @@ public class JwtService {
         return new IssuedAccessToken(token, expiresAt);
     }
 
-    /** Проверяет подпись, issuer и срок действия токена. */
     public Claims parse(String token) {
         try {
             return Jwts.parser().verifyWith(key).requireIssuer(properties.jwt().issuer())

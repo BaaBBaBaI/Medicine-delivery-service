@@ -19,7 +19,6 @@ import ru.mirea.medicinedelivery.web.RequestMetadata;
 import java.util.Map;
 import java.util.UUID;
 
-/** Создаёт и читает записи журнала аудита действий пользователей. */
 @Service
 public class AuditService {
     private final AuditEventRepository events;

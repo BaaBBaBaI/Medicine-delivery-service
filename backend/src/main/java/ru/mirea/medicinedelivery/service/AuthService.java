@@ -33,7 +33,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/** Сервис аутентификации, ротации refresh-сессий, выхода и смены пароля. */
 @Service
 public class AuthService {
     private final UserAccountRepository users;

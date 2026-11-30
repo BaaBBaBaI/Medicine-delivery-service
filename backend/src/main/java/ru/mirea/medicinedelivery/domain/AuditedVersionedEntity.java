@@ -8,12 +8,6 @@ import jakarta.persistence.Version;
 
 import java.time.Instant;
 
-/**
- * Общие технические поля изменяемых сущностей.
- *
- * <p>Поле {@link Version} используется для optimistic locking. При конфликте изменений
- * сервер возвращает 409 вместо перезаписи более новой версии данных.</p>
- */
 @MappedSuperclass
 public abstract class AuditedVersionedEntity {
 
@@ -27,7 +21,6 @@ public abstract class AuditedVersionedEntity {
     @Column(nullable = false)
     private long version;
 
-    /** Заполняет временные метки перед первой вставкой. */
     @PrePersist
     protected void onCreate() {
         Instant now = Instant.now();
@@ -35,7 +28,6 @@ public abstract class AuditedVersionedEntity {
         updatedAt = now;
     }
 
-    /** Обновляет техническую метку перед изменением. */
     @PreUpdate
     protected void onUpdate() {
         updatedAt = Instant.now();

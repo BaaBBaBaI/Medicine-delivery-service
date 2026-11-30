@@ -11,11 +11,6 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
 
-/**
- * Серверная refresh-сессия.
- *
- * <p>В базе хранится только SHA-256 исходного токена.</p>
- */
 @Entity
 @Table(name = "refresh_session")
 public class RefreshSession {
